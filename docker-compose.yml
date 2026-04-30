@@ -1,0 +1,36 @@
+services:
+  server:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      HOST: 0.0.0.0
+      PUBLIC_HOST: 127.0.0.1
+      PORT: 3000
+      WEBSITE_BIND_HOST: 0.0.0.0
+      WEBSITE_PUBLIC_HOST: 127.0.0.1
+      WEBSITE_PORT_START: 3100
+      WEBSITE_WORKSPACE_DIR: /data/websites
+      CODEX_MODEL: ${CODEX_MODEL:-gpt-5.4-nano}
+    ports:
+      - "3000:3000"
+      - "3100-3299:3100-3299"
+    volumes:
+      - generated-websites:/data/websites
+
+  ui:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    depends_on:
+      - server
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3001
+      WEBSITE_SERVER_URL: http://server:3000
+    ports:
+      - "3001:3001"
+
+volumes:
+  generated-websites:

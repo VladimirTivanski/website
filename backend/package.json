@@ -1,0 +1,19 @@
+{
+  "name": "website-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "lint": "biome lint --write"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.2.0"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
